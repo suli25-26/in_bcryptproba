@@ -1,6 +1,8 @@
 package com.example;
 
+import java.util.IntSummaryStatistics;
 import java.util.List;
+import java.util.OptionalInt;
 
 public class Folyam {
     public static void main(String[] args) {
@@ -48,6 +50,40 @@ public class Folyam {
         int sum3 = list.stream().reduce(0, Integer::sum);
         System.out.println("Összeg: " + sum3);
 
+        double average = list
+                .stream()
+                .mapToInt(Integer::intValue)
+                .average()
+                .orElse(0.0);
+        System.out.println("Átlag: " + average);
+        double doubleAverage = doubleList
+                .stream()
+                .mapToDouble(x -> x)
+                .average()
+                .orElse(0.0);
+        System.out.println("Átlag: " + doubleAverage);
+
+        int max = list.stream().mapToInt(x -> x).max().orElse(0);
+        System.out.println("Max: " + max);
+
+        OptionalInt maxOp = list.stream().mapToInt(x -> x).max();
+        System.out.println("Max: " + maxOp.getAsInt());
+
+        long count = list.stream().mapToInt(x -> x).count();
+        System.out.println("Darab: " + count);
+
+        IntSummaryStatistics all = list.stream().mapToInt(x -> x).summaryStatistics();
+        System.out.println(all.getAverage());
+
+        // Számoljuk meg a szegedieket
+
+        long szegedCount = empList
+                .stream()
+                .filter(emp -> emp.getCity().equals("Szeged"))
+                .count();
+        System.out.println("Szegediek száma: " + szegedCount);
+
+        System.out.println("Szegediek száma: " + empList.size());
     }
 
 }
